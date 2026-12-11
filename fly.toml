@@ -1,0 +1,14 @@
+app = "wa-notifier"
+primary_region = "sin"
+
+[env]
+AUTH_DIR = "/data/auth_info"
+
+[[mounts]]
+source = "wa_data"
+destination = "/data"
+
+[[vm]]
+cpu_kind = "shared"
+cpus = 1
+memory = "512mb"
