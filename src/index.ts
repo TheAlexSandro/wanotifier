@@ -11,6 +11,16 @@ import makeWASocket, {
 import { Boom } from "@hapi/boom";
 import pino from "pino";
 import { fetch, Agent, ProxyAgent } from "undici";
+import { createServer } from "node:http";
+
+const PORT = Number(process.env.PORT ?? 8080);
+
+createServer((_req, res) => {
+  res.writeHead(200, { "Content-Type": "text/plain" });
+  res.end("ok");
+}).listen(PORT, "0.0.0.0", () => {
+  console.log(`Health server listen di :${PORT}`);
+});
 
 const TG_TOKEN = process.env.TELEGRAM_BOT_TOKEN!;
 const TG_CHAT_ID = process.env.TELEGRAM_CHAT_ID!;
