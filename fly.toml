@@ -1,0 +1,22 @@
+app = "wa-notifier"
+primary_region = "sin"
+
+[[mounts]]
+source = "wa_data"
+destination = "/data"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = false
+  auto_start_machines = false
+  min_machines_running = 1
+  checks = [{ grace_period = '10s', interval = '30s', method = 'GET', path = '/ping', timeout = '5s' }]
+
+[[restart]]
+  policy = 'always'
+
+[[vm]]
+cpu_kind = "shared"
+cpus = 1
+memory = "512mb"
